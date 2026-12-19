@@ -12,32 +12,33 @@ const getTestFunc = () => {
         }
     }
 }
-const wait = async (time) => {
+
+const wait = (delay) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             resolve()
-        }, time)
+        }, delay)
     })
 }
 
-function retryWithDelay(fn, retries, delay) {
+const retryWithDelay = (fn, retries, delay, finalError) => {
     return new Promise((resolve, reject) => {
-        return fn().then(resolve).catch(() => {
+        return fn().then(resolve).catch((err) => {
             if (retries > 0) {
-                return wait(delay).then(() => retryWithDelay(fn, retries - 1, delay)).then(resolve).catch(reject)
+                return wait(delay).then(() => retryWithDelay(fn, retries - 1, delay, finalError)).then(resolve).catch(reject)
             }
-            return reject("Retry Failed")
-        }
-        )
+            reject(finalError)
+        })
     })
 }
+
 
 
 
 const test = async () => {
-    await retryWithDelay(getTestFunc(), 10, 100);
+    await retryWithDelay(getTestFunc(), 10, 100, finalError = 'Retry failed');
     console.log('success');
-    await retryWithDelay(getTestFunc(), 3, 100);
+    await retryWithDelay(getTestFunc(), 3, 100, finalError = 'Retry failed');
     console.log('will fail before getting here');
 }
 
