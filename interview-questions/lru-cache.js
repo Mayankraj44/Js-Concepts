@@ -33,13 +33,13 @@ function LruCacheWithFunction(size) {
 
 const newCache1 = LruCacheWithFunction(3);
 
-// newCache1.set("test0", "testing0");
-// newCache1.set("test1", "testing1");
-// newCache1.set("test2", "testing2");
-// newCache1.set("test3", "testing3");
-// newCache1.value();
-// newCache1.set("test1", "testing1");
-// newCache1.value();
+newCache1.set("test0", "testing0");
+newCache1.set("test1", "testing1");
+newCache1.set("test2", "testing2");
+newCache1.set("test3", "testing3");
+newCache1.value();
+newCache1.set("test2", "testing11");
+newCache1.value();
 
 // Using Classes
 
@@ -74,5 +74,5 @@ const newCache2 = new LruCacheWithClass(3);
 // newCache2.set("test2", "testing2");
 // newCache2.set("test3", "testing3");
 // newCache2.value();
-// newCache2.set("test1", "testing1");
+// newCache2.set("test2", "testing11");
 // newCache2.value();
